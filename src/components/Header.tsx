@@ -1,5 +1,6 @@
 import { ShoppingBag, Search, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
@@ -7,27 +8,27 @@ const Header = () => {
       <div className="container mx-auto px-6 py-4">
         <nav className="flex items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
+          <Link to="/" className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-gradient-luxury rounded-full"></div>
             <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
               Luxe Parfum
             </span>
-          </div>
+          </Link>
 
           {/* Navigation - hidden on mobile */}
           <div className="hidden md:flex items-center space-x-8">
-            <a href="#home" className="text-foreground hover:text-primary transition-colors font-medium">
+            <Link to="/" className="text-foreground hover:text-primary transition-colors font-medium">
               Home
-            </a>
-            <a href="#collection" className="text-foreground hover:text-primary transition-colors font-medium">
+            </Link>
+            <Link to="/collection" className="text-foreground hover:text-primary transition-colors font-medium">
               Collection
-            </a>
-            <a href="#about" className="text-foreground hover:text-primary transition-colors font-medium">
+            </Link>
+            <Link to="/about" className="text-foreground hover:text-primary transition-colors font-medium">
               About
-            </a>
-            <a href="#contact" className="text-foreground hover:text-primary transition-colors font-medium">
+            </Link>
+            <Link to="/contact" className="text-foreground hover:text-primary transition-colors font-medium">
               Contact
-            </a>
+            </Link>
           </div>
 
           {/* Actions */}
