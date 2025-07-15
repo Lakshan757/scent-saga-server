@@ -1,4 +1,6 @@
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ChevronDown } from "lucide-react";
 import heroImage from "@/assets/hero-perfume.jpg";
 
 const Hero = () => {
@@ -42,10 +44,28 @@ const Hero = () => {
               from around the world.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button variant="luxury" size="xl" className="group">
-                Explore Collection
-                <div className="ml-2 transform group-hover:translate-x-1 transition-transform">→</div>
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="luxury" size="xl" className="group">
+                    Explore Collection
+                    <ChevronDown className="ml-2 h-4 w-4 transform group-hover:translate-y-1 transition-transform" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent className="w-56 bg-card border-border shadow-luxury">
+                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                    <span className="font-medium">Perfume Collection</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                    <span className="font-medium">Luxury Gifts</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                    <span className="font-medium">Men's Outfits</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                    <span className="font-medium">Women's Outfits</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
               <Button variant="premium" size="xl">
                 Learn More
               </Button>
