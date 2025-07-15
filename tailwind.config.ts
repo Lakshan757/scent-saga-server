@@ -53,11 +53,15 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Custom luxury colors
+				// Panda-themed colors
 				gold: 'hsl(var(--gold))',
 				'rose-gold': 'hsl(var(--rose-gold))',
 				'deep-blue': 'hsl(var(--deep-blue))',
 				midnight: 'hsl(var(--midnight))',
+				'panda-white': 'hsl(var(--panda-white))',
+				'panda-black': 'hsl(var(--panda-black))',
+				'bamboo-green': 'hsl(var(--bamboo-green))',
+				'bamboo-light': 'hsl(var(--bamboo-light))',
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -72,7 +76,8 @@ export default {
 			backgroundImage: {
 				'gradient-luxury': 'var(--gradient-luxury)',
 				'gradient-hero': 'var(--gradient-hero)',
-				'gradient-card': 'var(--gradient-card)'
+				'gradient-card': 'var(--gradient-card)',
+				'gradient-panda': 'var(--gradient-panda)'
 			},
 			boxShadow: {
 				'luxury': 'var(--shadow-luxury)',
