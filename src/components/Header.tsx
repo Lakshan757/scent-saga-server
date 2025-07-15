@@ -12,7 +12,7 @@ const Header = () => {
             <img 
               src="/lovable-uploads/9167f0f5-7e66-4a76-8b0b-5dc6fc532137.png" 
               alt="Bamboo Petal Logo" 
-              className="w-10 h-10 object-contain"
+              className="w-10 h-10 object-cover rounded-full border-2 border-primary/20"
             />
             <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
               Bamboo Petal
