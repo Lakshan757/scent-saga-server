@@ -11,7 +11,7 @@ const Header = () => {
           <Link to="/" className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-gradient-luxury rounded-full"></div>
             <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
-              Luxe Parfum
+              Bamboo Petal
             </span>
           </Link>
 
