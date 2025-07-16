@@ -5,15 +5,27 @@ import heroImage from "@/assets/hero-perfume.jpg";
 
 const Hero = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center relative overflow-hidden">
-      {/* Panda Background Image */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `url('/lovable-uploads/33df7f71-d357-4008-a84a-5eec023f99e7.png')`
-        }}
-      >
-        <div className="absolute inset-0 bg-black/40"></div>
+    <section id="home" className="min-h-screen flex items-center bg-gradient-hero relative overflow-hidden">
+      {/* Panda-themed Background Pattern */}
+      <div className="absolute inset-0 opacity-20">
+        {/* Panda faces */}
+        <div className="absolute top-20 left-20 w-24 h-24 bg-panda-white rounded-full animate-float">
+          <div className="absolute top-2 left-3 w-4 h-6 bg-panda-black rounded-full"></div>
+          <div className="absolute top-2 right-3 w-4 h-6 bg-panda-black rounded-full"></div>
+          <div className="absolute top-8 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-panda-black rounded-full"></div>
+        </div>
+        <div className="absolute bottom-32 right-32 w-20 h-20 bg-panda-white rounded-full animate-float" style={{animationDelay: '1s'}}>
+          <div className="absolute top-1 left-2 w-3 h-5 bg-panda-black rounded-full"></div>
+          <div className="absolute top-1 right-2 w-3 h-5 bg-panda-black rounded-full"></div>
+          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-panda-black rounded-full"></div>
+        </div>
+        {/* Bamboo stalks */}
+        <div className="absolute top-1/3 left-1/4 w-2 h-32 bg-bamboo-green rounded-full animate-float opacity-60" style={{animationDelay: '2s'}}></div>
+        <div className="absolute bottom-1/4 right-1/4 w-2 h-24 bg-bamboo-green rounded-full animate-float opacity-60" style={{animationDelay: '3s'}}></div>
+        <div className="absolute top-1/2 right-1/3 w-1 h-20 bg-bamboo-green rounded-full animate-float opacity-40" style={{animationDelay: '4s'}}></div>
+        {/* Bamboo leaves */}
+        <div className="absolute top-1/4 right-1/4 w-8 h-3 bg-bamboo-green rounded-full transform rotate-45 animate-float opacity-50" style={{animationDelay: '1.5s'}}></div>
+        <div className="absolute bottom-1/3 left-1/3 w-6 h-2 bg-bamboo-green rounded-full transform -rotate-12 animate-float opacity-50" style={{animationDelay: '2.5s'}}></div>
       </div>
 
       <div className="container mx-auto px-6 py-20">
