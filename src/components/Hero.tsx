@@ -1,9 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ChevronDown } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import heroImage from "@/assets/hero-perfume.jpg";
 
 const Hero = () => {
+  const navigate = useNavigate();
+
   return (
     <section id="home" className="min-h-screen flex items-center bg-gradient-hero relative overflow-hidden">
       {/* Panda-themed Background Pattern */}
@@ -52,7 +55,10 @@ const Hero = () => {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56 bg-card border-border shadow-luxury">
-                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                  <DropdownMenuItem 
+                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                    onClick={() => navigate('/collection')}
+                  >
                     <span className="font-medium">Perfume Collection</span>
                   </DropdownMenuItem>
                   <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
