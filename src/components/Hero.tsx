@@ -2,7 +2,26 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ChevronDown } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
+import { useRef } from 'react';
 import heroImage from "@/assets/hero-perfume.jpg";
+
+function AnimatedSphere() {
+  const meshRef = useRef();
+  
+  return (
+    <Sphere ref={meshRef} args={[1, 100, 200]} scale={2}>
+      <MeshDistortMaterial
+        color="#8b5a3c"
+        attach="material"
+        distort={0.3}
+        speed={1.5}
+        roughness={0}
+      />
+    </Sphere>
+  );
+}
 
 const Hero = () => {
   const navigate = useNavigate();
@@ -61,13 +80,22 @@ const Hero = () => {
                   >
                     <span className="font-medium">Perfume Collection</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                  <DropdownMenuItem 
+                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                    onClick={() => navigate('/luxury-gifts')}
+                  >
                     <span className="font-medium">Luxury Gifts</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                  <DropdownMenuItem 
+                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                    onClick={() => navigate('/mens-outfit')}
+                  >
                     <span className="font-medium">Men's Outfits</span>
                   </DropdownMenuItem>
-                  <DropdownMenuItem className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer">
+                  <DropdownMenuItem 
+                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
+                    onClick={() => navigate('/womens-outfit')}
+                  >
                     <span className="font-medium">Women's Outfits</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
@@ -78,7 +106,7 @@ const Hero = () => {
             </div>
           </div>
 
-          {/* Hero Image */}
+          {/* Hero Image with 3D Element */}
           <div className="relative">
             <div className="relative z-10">
               <img 
@@ -86,6 +114,15 @@ const Hero = () => {
                 alt="Luxury Perfume" 
                 className="w-full max-w-md mx-auto rounded-2xl shadow-luxury animate-float"
               />
+            </div>
+            {/* 3D Background Element */}
+            <div className="absolute inset-0 -z-10">
+              <Canvas camera={{ position: [0, 0, 5] }}>
+                <ambientLight intensity={0.5} />
+                <pointLight position={[10, 10, 10]} />
+                <AnimatedSphere />
+                <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={1} />
+              </Canvas>
             </div>
             {/* Glow Effects */}
             <div className="absolute -inset-4 bg-gradient-luxury opacity-20 blur-2xl rounded-full animate-glow"></div>

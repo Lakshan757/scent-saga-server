@@ -8,6 +8,9 @@ import CollectionPage from "./pages/Collection";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import SizeGuide from "./pages/SizeGuide";
+import MensOutfit from "./pages/MensOutfit";
+import WomensOutfit from "./pages/WomensOutfit";
+import LuxuryGifts from "./pages/LuxuryGifts";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,6 +24,9 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collection" element={<CollectionPage />} />
+          <Route path="/mens-outfit" element={<MensOutfit />} />
+          <Route path="/womens-outfit" element={<WomensOutfit />} />
+          <Route path="/luxury-gifts" element={<LuxuryGifts />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/size-guide" element={<SizeGuide />} />
