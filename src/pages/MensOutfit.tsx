@@ -1,39 +1,13 @@
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
-import { useRef } from 'react';
-
-function AnimatedSphere() {
-  const meshRef = useRef();
-
-  return (
-    <Sphere ref={meshRef} args={[1, 100, 200]} scale={1.5}>
-      <MeshDistortMaterial
-        color="#d4af37"
-        attach="material"
-        distort={0.4}
-        speed={2}
-        roughness={0.1}
-        metalness={0.8}
-      />
-    </Sphere>
-  );
-}
-
 const MensOutfit = () => {
   return (
     <div className="min-h-screen bg-gradient-hero">
-      {/* 3D Scene Header */}
-      <div className="h-96 relative overflow-hidden">
-        <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-          <ambientLight intensity={0.6} />
-          <pointLight position={[10, 10, 10]} intensity={0.8} />
-          <AnimatedSphere />
-          <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={1} />
-        </Canvas>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <h1 className="text-6xl font-bold text-white text-center">
+      {/* Header Section */}
+      <div className="h-96 relative overflow-hidden flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-6xl font-bold text-white mb-4">
             MEN'S COLLECTION
           </h1>
+          <div className="w-24 h-1 bg-gradient-to-r from-gold to-rose-gold mx-auto"></div>
         </div>
       </div>
 

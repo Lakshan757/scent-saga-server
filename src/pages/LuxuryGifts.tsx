@@ -1,44 +1,14 @@
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text3D, Center, Environment } from '@react-three/drei';
-import { useRef } from 'react';
-import { Mesh } from 'three';
-
-function RotatingText() {
-  const meshRef = useRef<Mesh>(null);
-
-  return (
-    <Center>
-      <Text3D
-        ref={meshRef}
-        font="/fonts/helvetiker_regular.typeface.json"
-        size={0.5}
-        height={0.1}
-        curveSegments={12}
-        bevelEnabled
-        bevelThickness={0.02}
-        bevelSize={0.02}
-        bevelOffset={0}
-        bevelSegments={5}
-      >
-        LUXURY GIFTS
-        <meshStandardMaterial color="#primary" />
-      </Text3D>
-    </Center>
-  );
-}
-
 const LuxuryGifts = () => {
   return (
     <div className="min-h-screen bg-gradient-hero">
-      {/* 3D Scene Header */}
-      <div className="h-96 relative overflow-hidden">
-        <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-          <ambientLight intensity={0.5} />
-          <pointLight position={[10, 10, 10]} />
-          <RotatingText />
-          <OrbitControls enableZoom={false} enablePan={false} />
-          <Environment preset="sunset" />
-        </Canvas>
+      {/* Header Section */}
+      <div className="h-96 relative overflow-hidden flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-6xl font-bold text-white mb-4">
+            LUXURY GIFTS
+          </h1>
+          <div className="w-24 h-1 bg-gradient-to-r from-gold to-primary mx-auto"></div>
+        </div>
       </div>
 
       {/* Content Section */}
