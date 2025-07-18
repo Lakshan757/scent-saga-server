@@ -1,29 +1,21 @@
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text3D, Center, Environment } from '@react-three/drei';
+import { OrbitControls, Sphere, MeshDistortMaterial } from '@react-three/drei';
 import { useRef } from 'react';
-import { Mesh } from 'three';
 
-function RotatingText() {
-  const meshRef = useRef<Mesh>(null);
+function AnimatedSphere() {
+  const meshRef = useRef();
 
   return (
-    <Center>
-      <Text3D
-        ref={meshRef}
-        font="/fonts/helvetiker_regular.typeface.json"
-        size={0.5}
-        height={0.1}
-        curveSegments={12}
-        bevelEnabled
-        bevelThickness={0.02}
-        bevelSize={0.02}
-        bevelOffset={0}
-        bevelSegments={5}
-      >
-        MEN'S COLLECTION
-        <meshStandardMaterial color="#gold" />
-      </Text3D>
-    </Center>
+    <Sphere ref={meshRef} args={[1, 100, 200]} scale={1.5}>
+      <MeshDistortMaterial
+        color="#d4af37"
+        attach="material"
+        distort={0.4}
+        speed={2}
+        roughness={0.1}
+        metalness={0.8}
+      />
+    </Sphere>
   );
 }
 
@@ -33,12 +25,16 @@ const MensOutfit = () => {
       {/* 3D Scene Header */}
       <div className="h-96 relative overflow-hidden">
         <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-          <ambientLight intensity={0.5} />
-          <pointLight position={[10, 10, 10]} />
-          <RotatingText />
-          <OrbitControls enableZoom={false} enablePan={false} />
-          <Environment preset="sunset" />
+          <ambientLight intensity={0.6} />
+          <pointLight position={[10, 10, 10]} intensity={0.8} />
+          <AnimatedSphere />
+          <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={1} />
         </Canvas>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <h1 className="text-6xl font-bold text-white text-center">
+            MEN'S COLLECTION
+          </h1>
+        </div>
       </div>
 
       {/* Content Section */}
