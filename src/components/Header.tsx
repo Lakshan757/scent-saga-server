@@ -15,7 +15,7 @@ const Header = () => {
               className="w-10 h-10 object-cover rounded-full border-2 border-primary/20"
             />
             <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
-              Bamboo Petal
+              Bamboo Petals
             </span>
           </Link>
 
@@ -40,9 +40,16 @@ const Header = () => {
             <Button variant="ghost" size="icon" className="hidden sm:flex">
               <Search className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon">
-              <ShoppingBag className="h-5 w-5" />
-            </Button>
+            <Link to="/profile">
+              <Button variant="ghost" size="icon">
+                <div className="w-5 h-5 bg-gradient-luxury rounded-full"></div>
+              </Button>
+            </Link>
+            <Link to="/cart">
+              <Button variant="ghost" size="icon">
+                <ShoppingBag className="h-5 w-5" />
+              </Button>
+            </Link>
             <Button variant="ghost" size="icon" className="md:hidden">
               <Menu className="h-5 w-5" />
             </Button>

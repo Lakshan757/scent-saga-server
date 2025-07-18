@@ -5,12 +5,13 @@ import { Heart, ShoppingCart } from "lucide-react";
 interface ProductCardProps {
   name: string;
   price: string;
+  originalPrice?: string;
   image: string;
   description: string;
   featured?: boolean;
 }
 
-const ProductCard = ({ name, price, image, description, featured = false }: ProductCardProps) => {
+const ProductCard = ({ name, price, originalPrice, image, description, featured = false }: ProductCardProps) => {
   return (
     <Card className={`group hover:shadow-luxury transition-all duration-500 transform hover:-translate-y-2 bg-gradient-card overflow-hidden ${featured ? 'ring-2 ring-gold/50' : ''}`}>
       <CardContent className="p-0">
@@ -48,9 +49,14 @@ const ProductCard = ({ name, price, image, description, featured = false }: Prod
           </p>
           
           <div className="flex items-center justify-between">
-            <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
-              {price}
-            </span>
+            <div>
+              <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
+                {price}
+              </span>
+              {originalPrice && (
+                <p className="text-sm text-muted-foreground line-through">{originalPrice}</p>
+              )}
+            </div>
             <Button variant="outline" className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               Add to Cart
             </Button>

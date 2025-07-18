@@ -20,28 +20,33 @@ const SizeGuide = () => {
       icon: <Droplets className="h-6 w-6 text-gold" />
     },
     {
-      type: "Eau de Toilette",
-      concentration: "5-15%",
-      duration: "2-4 hours",
-      description: "Light and fresh for everyday wear",
-      icon: <Droplets className="h-6 w-6 text-gold" />
-    },
-    {
-      type: "Eau de Cologne",
-      concentration: "2-5%",
-      duration: "1-2 hours",
-      description: "Refreshing and invigorating",
+      type: "Attar (Pure Oil)",
+      concentration: "100%",
+      duration: "8-12 hours",
+      description: "Traditional concentrated perfume oil, alcohol-free and long-lasting",
       icon: <Droplets className="h-6 w-6 text-gold" />
     }
   ];
 
   const bottleSizes = [
-    { size: "5ml", type: "Travel Size", description: "Perfect for trying new scents or travel" },
-    { size: "15ml", type: "Mini", description: "Ideal for purse or pocket" },
-    { size: "30ml", type: "Small", description: "Great for occasional wear" },
-    { size: "50ml", type: "Standard", description: "Most popular choice" },
-    { size: "75ml", type: "Large", description: "Excellent value for daily wear" },
-    { size: "100ml", type: "Extra Large", description: "Best value for your signature scent" }
+    { 
+      size: "10ml", 
+      type: "Perfume & Attar", 
+      description: "Perfect size for premium perfumes and traditional attar oils. Ideal for trying new scents or travel.",
+      price: "₹3,200 - ₹6,600"
+    },
+    { 
+      size: "50ml", 
+      type: "Perfume", 
+      description: "Classic perfume size, perfect balance of value and portability. Most popular choice.",
+      price: "₹13,200 - ₹17,600"
+    },
+    { 
+      size: "100ml", 
+      type: "Perfume", 
+      description: "Premium luxury size for your signature scent. Best value for regular use.",
+      price: "₹22,000 - ₹28,600"
+    }
   ];
 
   return (
@@ -72,7 +77,7 @@ const SizeGuide = () => {
             The concentration of aromatic compounds determines the intensity and longevity of your fragrance.
           </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-1 lg:grid-cols-3 gap-6">
             {fragranceIntensities.map((intensity, index) => (
               <Card key={index} className="bg-white/80 backdrop-blur-sm border-gold/20 hover:border-gold/40 transition-all duration-300 hover:-translate-y-1">
                 <CardContent className="p-6 text-center">
@@ -101,13 +106,16 @@ const SizeGuide = () => {
             Choose the perfect size based on how often you'll wear your fragrance and your lifestyle needs.
           </p>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-1 gap-6">
             {bottleSizes.map((bottle, index) => (
               <Card key={index} className="bg-white/90 backdrop-blur-sm border-gold/20 hover:border-gold/40 transition-all duration-300 hover:scale-105">
                 <CardContent className="p-6">
-                  <div className="flex items-center space-x-3 mb-4">
-                    <Package className="h-5 w-5 text-gold" />
-                    <div className="text-3xl font-bold text-midnight">{bottle.size}</div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center space-x-3">
+                      <Package className="h-5 w-5 text-gold" />
+                      <div className="text-3xl font-bold text-midnight">{bottle.size}</div>
+                    </div>
+                    <span className="text-lg font-semibold text-primary">{bottle.price}</span>
                   </div>
                   <h3 className="text-lg font-semibold text-charcoal mb-2">{bottle.type}</h3>
                   <p className="text-charcoal/70 text-sm leading-relaxed">{bottle.description}</p>

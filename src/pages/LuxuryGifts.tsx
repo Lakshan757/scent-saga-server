@@ -22,39 +22,22 @@ const LuxuryGifts = () => {
           </h1>
           
           <div className="max-w-4xl mx-auto bg-card/20 backdrop-blur-lg rounded-2xl p-12 border border-border">
-            <div className="animate-pulse mb-8">
-              <div className="w-24 h-24 bg-primary/20 rounded-full mx-auto mb-6 flex items-center justify-center">
-                <div className="w-12 h-12 bg-primary/40 rounded-full animate-ping"></div>
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-gold to-rose-gold bg-clip-text text-transparent">
+                🌠 The Future Has Arrived — Almost.
+              </h2>
+              <div className="space-y-4 text-lg text-card-foreground/80 max-w-3xl mx-auto">
+                <p>We're not just launching a product.</p>
+                <p>We're launching an experience — designed for every generation, inspired by emotion, and built for the future.</p>
+                <p className="text-xl font-semibold text-gold">Stay tuned. The evolution begins soon.</p>
               </div>
             </div>
-            
-            <h2 className="text-3xl font-bold text-card-foreground mb-6">
-              Coming Soon
-            </h2>
-            
-            <p className="text-xl text-card-foreground/80 mb-8 leading-relaxed">
-              Our exclusive luxury gift collection is being carefully curated with the most exquisite 
-              items for your special occasions. These products will appear soon... as soon as possible.
-            </p>
-            
-            <div className="grid md:grid-cols-3 gap-6 mb-8">
-              <div className="bg-accent/10 rounded-lg p-6 border border-accent/20">
-                <h3 className="text-lg font-semibold text-card-foreground mb-2">Gift Sets</h3>
-                <p className="text-card-foreground/70">Curated collections</p>
-              </div>
-              <div className="bg-accent/10 rounded-lg p-6 border border-accent/20">
-                <h3 className="text-lg font-semibold text-card-foreground mb-2">Premium Items</h3>
-                <p className="text-card-foreground/70">Exclusive luxury pieces</p>
-              </div>
-              <div className="bg-accent/10 rounded-lg p-6 border border-accent/20">
-                <h3 className="text-lg font-semibold text-card-foreground mb-2">Special Occasions</h3>
-                <p className="text-card-foreground/70">Memorable moments</p>
-              </div>
-            </div>
-            
-            <div className="inline-flex items-center justify-center px-6 py-3 bg-gradient-luxury rounded-full text-white font-semibold">
-              <span className="animate-pulse mr-2">⏰</span>
-              Launching Very Soon
+
+            {/* Animated Loading */}
+            <div className="mx-auto w-32 h-32 relative">
+              <div className="absolute inset-0 border-4 border-gold/30 rounded-full animate-spin"></div>
+              <div className="absolute inset-2 border-4 border-rose-gold/30 rounded-full animate-spin animate-reverse"></div>
+              <div className="absolute inset-4 border-4 border-bamboo-green/30 rounded-full animate-pulse"></div>
             </div>
           </div>
         </div>

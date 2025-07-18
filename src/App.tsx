@@ -11,6 +11,9 @@ import SizeGuide from "./pages/SizeGuide";
 import MensOutfit from "./pages/MensOutfit";
 import WomensOutfit from "./pages/WomensOutfit";
 import LuxuryGifts from "./pages/LuxuryGifts";
+import Cart from "./pages/Cart";
+import Profile from "./pages/Profile";
+import Payment from "./pages/Payment";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +33,9 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/size-guide" element={<SizeGuide />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/payment" element={<Payment />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -11,7 +11,7 @@ const Footer = () => {
             <div className="flex items-center space-x-2 mb-6">
               <div className="w-8 h-8 bg-gradient-luxury rounded-full"></div>
               <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
-                Bamboo Petal
+                Bamboo Petals
               </span>
             </div>
             <p className="text-white/70 mb-6">
@@ -65,7 +65,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-5 w-5 text-gold" />
-                <span className="text-white/70">+33 1 42 86 87 88</span>
+                <span className="text-white/70">+91 6369011364</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-gold" />
@@ -78,7 +78,7 @@ const Footer = () => {
         <div className="border-t border-white/20 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
             <p className="text-white/60 mb-4 md:mb-0">
-              © 2024 Bamboo Petal. All rights reserved.
+              © 2024 Bamboo Petals. All rights reserved.
             </p>
             <div className="flex space-x-6">
               <a href="#" className="text-white/60 hover:text-white transition-colors">Privacy Policy</a>

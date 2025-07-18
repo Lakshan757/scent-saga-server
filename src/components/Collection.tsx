@@ -8,38 +8,44 @@ const Collection = () => {
   const products = [
     {
       name: "Midnight Elegance",
-      price: "$189",
+      price: "₹15,135",
+      originalPrice: "$189",
       image: perfumeMidnight,
       description: "A sophisticated blend of bergamot, jasmine, and sandalwood that captures the essence of evening luxury.",
       featured: true
     },
     {
       name: "Rose Noir",
-      price: "$165",
+      price: "₹13,200",
+      originalPrice: "$165",
       image: perfumeRose,
       description: "An enchanting floral fragrance with notes of Bulgarian rose, blackcurrant, and white musk.",
     },
     {
       name: "Amber Dreams",
-      price: "$210",
+      price: "₹16,800",
+      originalPrice: "$210",
       image: perfumeAmber,
       description: "A warm, sensual scent featuring amber, vanilla, and precious woods from ancient forests.",
     },
     {
       name: "Crystal Dawn",
-      price: "$195",
+      price: "₹15,600",
+      originalPrice: "$195",
       image: perfumeMidnight,
       description: "Fresh and invigorating with citrus top notes, lily of the valley, and clean oceanic undertones.",
     },
     {
       name: "Golden Sunset",
-      price: "$175",
+      price: "₹14,000",
+      originalPrice: "$175",
       image: perfumeAmber,
       description: "A radiant fragrance that captures the warmth of golden hour with orange blossom and honey.",
     },
     {
       name: "Velvet Night",
-      price: "$220",
+      price: "₹17,600",
+      originalPrice: "$220",
       image: perfumeRose,
       description: "Mysterious and alluring with deep purple florals, black tea, and smoky incense.",
     }
@@ -84,6 +90,7 @@ const Collection = () => {
               key={index}
               name={product.name}
               price={product.price}
+              originalPrice={product.originalPrice}
               image={product.image}
               description={product.description}
               featured={product.featured}
