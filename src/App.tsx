@@ -11,6 +11,11 @@ import SizeGuide from "./pages/SizeGuide";
 import MensOutfit from "./pages/MensOutfit";
 import WomensOutfit from "./pages/WomensOutfit";
 import LuxuryGifts from "./pages/LuxuryGifts";
+import Perfume from "./pages/Perfume";
+import PerfumeMenPremium from "./pages/PerfumeMenPremium";
+import PerfumeMenClassic from "./pages/PerfumeMenClassic";
+import PerfumeWomenPremium from "./pages/PerfumeWomenPremium";
+import PerfumeWomenClassic from "./pages/PerfumeWomenClassic";
 import Cart from "./pages/Cart";
 import Profile from "./pages/Profile";
 import Payment from "./pages/Payment";
@@ -27,9 +32,14 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/collection" element={<CollectionPage />} />
-          <Route path="/mens-outfit" element={<MensOutfit />} />
-          <Route path="/womens-outfit" element={<WomensOutfit />} />
+          <Route path="/mens-outfits" element={<MensOutfit />} />
+          <Route path="/womens-outfits" element={<WomensOutfit />} />
           <Route path="/luxury-gifts" element={<LuxuryGifts />} />
+          <Route path="/perfume" element={<Perfume />} />
+          <Route path="/perfume/men/premium" element={<PerfumeMenPremium />} />
+          <Route path="/perfume/men/classic" element={<PerfumeMenClassic />} />
+          <Route path="/perfume/women/premium" element={<PerfumeWomenPremium />} />
+          <Route path="/perfume/women/classic" element={<PerfumeWomenClassic />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/size-guide" element={<SizeGuide />} />

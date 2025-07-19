@@ -1,55 +1,7 @@
-import ProductCard from "./ProductCard";
+import { Link } from "react-router-dom";
 import perfumeCollection from "@/assets/perfume-collection.jpg";
-import perfumeMidnight from "@/assets/perfume-midnight.jpg";
-import perfumeRose from "@/assets/perfume-rose.jpg";
-import perfumeAmber from "@/assets/perfume-amber.jpg";
 
 const Collection = () => {
-  const products = [
-    {
-      name: "Midnight Elegance",
-      price: "₹15,135",
-      originalPrice: "$189",
-      image: perfumeMidnight,
-      description: "A sophisticated blend of bergamot, jasmine, and sandalwood that captures the essence of evening luxury.",
-      featured: true
-    },
-    {
-      name: "Rose Noir",
-      price: "₹13,200",
-      originalPrice: "$165",
-      image: perfumeRose,
-      description: "An enchanting floral fragrance with notes of Bulgarian rose, blackcurrant, and white musk.",
-    },
-    {
-      name: "Amber Dreams",
-      price: "₹16,800",
-      originalPrice: "$210",
-      image: perfumeAmber,
-      description: "A warm, sensual scent featuring amber, vanilla, and precious woods from ancient forests.",
-    },
-    {
-      name: "Crystal Dawn",
-      price: "₹15,600",
-      originalPrice: "$195",
-      image: perfumeMidnight,
-      description: "Fresh and invigorating with citrus top notes, lily of the valley, and clean oceanic undertones.",
-    },
-    {
-      name: "Golden Sunset",
-      price: "₹14,000",
-      originalPrice: "$175",
-      image: perfumeAmber,
-      description: "A radiant fragrance that captures the warmth of golden hour with orange blossom and honey.",
-    },
-    {
-      name: "Velvet Night",
-      price: "₹17,600",
-      originalPrice: "$220",
-      image: perfumeRose,
-      description: "Mysterious and alluring with deep purple florals, black tea, and smoky incense.",
-    }
-  ];
 
   return (
     <section id="collection" className="py-20 bg-background">
@@ -83,19 +35,79 @@ const Collection = () => {
           </div>
         </div>
 
-        {/* Product Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {products.map((product, index) => (
-            <ProductCard
-              key={index}
-              name={product.name}
-              price={product.price}
-              originalPrice={product.originalPrice}
-              image={product.image}
-              description={product.description}
-              featured={product.featured}
-            />
-          ))}
+        {/* Collection Categories */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Perfume Slot */}
+          <Link to="/perfume" className="group">
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900/20 dark:to-pink-900/20 p-8 h-64 flex flex-col justify-between hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <div className="text-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gradient-luxury rounded-full flex items-center justify-center">
+                  <span className="text-2xl">🌸</span>
+                </div>
+                <h3 className="text-xl font-bold text-foreground mb-2">Perfume Collection</h3>
+                <p className="text-sm text-muted-foreground">Classic & Premium Fragrances</p>
+              </div>
+              <div className="text-center">
+                <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium group-hover:bg-primary group-hover:text-white transition-colors">
+                  Explore Now →
+                </span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Men's Outfits Slot */}
+          <Link to="/mens-outfits" className="group">
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-blue-100 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-900/20 p-8 h-64 flex flex-col justify-between hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <div className="text-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gradient-luxury rounded-full flex items-center justify-center">
+                  <span className="text-2xl">👔</span>
+                </div>
+                <h3 className="text-xl font-bold text-foreground mb-2">Men's Outfits</h3>
+                <p className="text-sm text-muted-foreground">Coming Soon Experience</p>
+              </div>
+              <div className="text-center">
+                <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium group-hover:bg-primary group-hover:text-white transition-colors">
+                  Explore Now →
+                </span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Women's Outfits Slot */}
+          <Link to="/womens-outfits" className="group">
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-pink-100 to-rose-100 dark:from-pink-900/20 dark:to-rose-900/20 p-8 h-64 flex flex-col justify-between hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <div className="text-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gradient-luxury rounded-full flex items-center justify-center">
+                  <span className="text-2xl">👗</span>
+                </div>
+                <h3 className="text-xl font-bold text-foreground mb-2">Women's Outfits</h3>
+                <p className="text-sm text-muted-foreground">Coming Soon Experience</p>
+              </div>
+              <div className="text-center">
+                <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium group-hover:bg-primary group-hover:text-white transition-colors">
+                  Explore Now →
+                </span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Luxury Gifts Slot */}
+          <Link to="/luxury-gifts" className="group">
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-amber-100 to-yellow-100 dark:from-amber-900/20 dark:to-yellow-900/20 p-8 h-64 flex flex-col justify-between hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl">
+              <div className="text-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-gradient-luxury rounded-full flex items-center justify-center">
+                  <span className="text-2xl">🎁</span>
+                </div>
+                <h3 className="text-xl font-bold text-foreground mb-2">Luxury Gifts</h3>
+                <p className="text-sm text-muted-foreground">Coming Soon Experience</p>
+              </div>
+              <div className="text-center">
+                <span className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium group-hover:bg-primary group-hover:text-white transition-colors">
+                  Explore Now →
+                </span>
+              </div>
+            </div>
+          </Link>
         </div>
       </div>
     </section>

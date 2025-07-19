@@ -24,8 +24,12 @@ const Profile = () => {
             <div className="lg:col-span-1">
               <Card>
                 <CardContent className="p-6 text-center">
-                  <div className="w-24 h-24 bg-gradient-luxury rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <User className="h-12 w-12 text-white" />
+                  <div className="w-24 h-24 bg-gradient-luxury rounded-full mx-auto mb-4 flex items-center justify-center overflow-hidden">
+                    <img 
+                      src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&h=300&fit=crop&crop=face" 
+                      alt="Profile"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   <h3 className="text-xl font-semibold mb-2">John Doe</h3>
                   <p className="text-muted-foreground mb-4">john.doe@email.com</p>

@@ -69,7 +69,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-gold" />
-                <span className="text-white/70">hello@bamboopetal.com</span>
+                <span className="text-white/70">bamboopetals@gmail.com</span>
               </div>
             </div>
           </div>
