@@ -2,8 +2,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import perfumeMidnight from "@/assets/perfume-midnight.jpg";
-import perfumeAmber from "@/assets/perfume-amber.jpg";
-import perfumeRose from "@/assets/perfume-rose.jpg";
+import perfumeAshRose from "@/assets/perfume-ash-rose.jpg";
+import perfumeChocoDelight from "@/assets/perfume-choco-delight.jpg";
 
 const PerfumeMenPremium = () => {
   const premiumMenProducts = [
@@ -15,16 +15,16 @@ const PerfumeMenPremium = () => {
       featured: true
     },
     {
-      name: "Emperor's Legacy",
+      name: "Ash of Rose",
       price: "₹16,800",
-      image: perfumeAmber,
-      description: "Sophisticated amber and sandalwood with hints of bergamot and precious spices.",
+      image: perfumeAshRose,
+      description: "A sophisticated blend of smoky ash and delicate rose petals with warm amber undertones.",
     },
     {
-      name: "Midnight Sovereign",
+      name: "Choco Delight",
       price: "₹17,200",
-      image: perfumeRose,
-      description: "A powerful evening fragrance with dark chocolate, tobacco, and leather notes.",
+      image: perfumeChocoDelight,
+      description: "Rich dark chocolate notes with hints of vanilla and warm spices for the modern gentleman.",
     }
   ];
 
