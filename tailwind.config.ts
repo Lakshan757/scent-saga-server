@@ -53,27 +53,9 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Unique vibrant colors
-				'fire-red': 'hsl(var(--fire-red))',
-				'ocean-blue': 'hsl(var(--ocean-blue))',
-				'forest-green': 'hsl(var(--forest-green))',
-				'royal-purple': 'hsl(var(--royal-purple))',
-				'sunset-orange': 'hsl(var(--sunset-orange))',
-				'hot-pink': 'hsl(var(--hot-pink))',
-				'emerald-teal': 'hsl(var(--emerald-teal))',
-				'golden-yellow': 'hsl(var(--golden-yellow))',
-				'electric-lime': 'hsl(var(--electric-lime))',
-				'deep-magenta': 'hsl(var(--deep-magenta))',
-				'sky-blue': 'hsl(var(--sky-blue))',
-				'crimson': 'hsl(var(--crimson))',
-				
-				// Neon colors
-				'neon-green': 'hsl(var(--neon-green))',
-				'neon-pink': 'hsl(var(--neon-pink))',
-				'neon-blue': 'hsl(var(--neon-blue))',
-				'neon-orange': 'hsl(var(--neon-orange))',
-				'electric-purple': 'hsl(var(--electric-purple))',
-				'cyber-cyan': 'hsl(var(--cyber-cyan))',
+				// Elegant colors
+				'gold': 'hsl(var(--gold))',
+				'rose-gold': 'hsl(var(--rose-gold))',
 				
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
@@ -91,21 +73,12 @@ export default {
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-card': 'var(--gradient-card)',
 				'gradient-primary': 'var(--gradient-primary)',
-				'gradient-secondary': 'var(--gradient-secondary)',
-				'gradient-rainbow': 'var(--gradient-rainbow)',
-				'gradient-sunset': 'var(--gradient-sunset)',
-				'gradient-ocean': 'var(--gradient-ocean)',
-				'gradient-cosmic': 'var(--gradient-cosmic)',
-				'gradient-fire': 'var(--gradient-fire)',
-				'gradient-nature': 'var(--gradient-nature)'
+				'gradient-secondary': 'var(--gradient-secondary)'
 			},
 			boxShadow: {
 				'luxury': 'var(--shadow-luxury)',
 				'card': 'var(--shadow-card)',
-				'glow': 'var(--shadow-glow)',
-				'cosmic': 'var(--shadow-cosmic)',
-				'rainbow': 'var(--shadow-rainbow)',
-				'neon': 'var(--shadow-neon)'
+				'glow': 'var(--shadow-glow)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
