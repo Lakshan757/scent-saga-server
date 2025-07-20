@@ -8,78 +8,81 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Multi-color vibrant palette */
+    /* Unique vibrant color palette - each color distinctive */
     --background: 0 0% 100%;
-    --foreground: 220 15% 15%;
+    --foreground: 240 20% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 220 15% 15%;
+    --card: 0 0% 99%;
+    --card-foreground: 240 20% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 15% 15%;
+    --popover-foreground: 240 20% 10%;
 
-    /* Electric primary colors */
+    /* Electric purple primary */
     --primary: 280 100% 60%;
-    --primary-foreground: 0 0% 98%;
-    --primary-glow: 280 100% 75%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 285 100% 75%;
 
-    /* Hot pink secondary */
-    --secondary: 320 100% 65%;
-    --secondary-foreground: 0 0% 98%;
+    /* Vibrant coral secondary */
+    --secondary: 15 100% 65%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 220 10% 95%;
-    --muted-foreground: 220 8% 45%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
 
-    /* Cyan accent */
+    /* Bright cyan accent */
     --accent: 180 100% 50%;
-    --accent-foreground: 0 0% 98%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 85% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 10% 90%;
-    --input: 220 10% 95%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
     --ring: 280 100% 60%;
 
-    /* Unique symbol colors - each different */
-    --symbol-red: 0 100% 50%;
-    --symbol-blue: 240 100% 50%;
-    --symbol-green: 120 100% 40%;
-    --symbol-purple: 280 100% 60%;
-    --symbol-orange: 30 100% 50%;
-    --symbol-pink: 320 100% 60%;
-    --symbol-teal: 180 100% 40%;
-    --symbol-gold: 45 100% 51%;
+    /* Unique symbol colors - highly distinctive */
+    --fire-red: 0 100% 55%;
+    --ocean-blue: 220 100% 55%;
+    --forest-green: 140 100% 35%;
+    --royal-purple: 270 100% 55%;
+    --sunset-orange: 25 100% 55%;
+    --hot-pink: 325 100% 65%;
+    --emerald-teal: 170 100% 40%;
+    --golden-yellow: 50 100% 55%;
+    --electric-lime: 80 100% 50%;
+    --deep-magenta: 310 100% 50%;
+    --sky-blue: 200 100% 60%;
+    --crimson: 350 100% 50%;
     
-    /* Multi-color design tokens */
-    --electric-blue: 200 100% 50%;
+    /* Neon-inspired colors */
     --neon-green: 120 100% 50%;
-    --hot-pink: 330 100% 50%;
-    --orange-red: 15 100% 50%;
-    --deep-purple: 270 100% 35%;
-    --cyan: 180 100% 50%;
-    --lime: 75 100% 50%;
-    --magenta: 300 100% 50%;
-    --amber: 45 100% 50%;
-    --violet: 240 100% 60%;
+    --neon-pink: 330 100% 60%;
+    --neon-blue: 200 100% 55%;
+    --neon-orange: 30 100% 55%;
+    --electric-purple: 280 100% 60%;
+    --cyber-cyan: 180 100% 55%;
     
-    /* Vibrant gradients */
-    --gradient-luxury: linear-gradient(135deg, hsl(var(--symbol-gold)) 0%, hsl(var(--magenta)) 50%, hsl(var(--electric-blue)) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(var(--deep-purple)) 0%, hsl(var(--electric-blue)) 40%, hsl(var(--cyan)) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(var(--accent) / 0.1) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(var(--electric-blue)), hsl(var(--hot-pink)));
-    --gradient-secondary: linear-gradient(135deg, hsl(var(--neon-green)), hsl(var(--deep-purple)));
-    --gradient-rainbow: linear-gradient(90deg, hsl(var(--symbol-red)), hsl(var(--symbol-orange)), hsl(var(--amber)), hsl(var(--lime)), hsl(var(--neon-green)), hsl(var(--cyan)), hsl(var(--electric-blue)), hsl(var(--violet)), hsl(var(--magenta)));
-    --gradient-sunset: linear-gradient(135deg, hsl(var(--orange-red)), hsl(var(--hot-pink)), hsl(var(--magenta)));
-    --gradient-ocean: linear-gradient(135deg, hsl(var(--electric-blue)), hsl(var(--cyan)), hsl(var(--symbol-teal)));
-    --gradient-cosmic: linear-gradient(135deg, hsl(var(--deep-purple)), hsl(var(--violet)), hsl(var(--hot-pink)));
+    /* Dynamic gradients with unique color combinations */
+    --gradient-luxury: linear-gradient(135deg, hsl(50 100% 55%) 0%, hsl(325 100% 65%) 35%, hsl(270 100% 55%) 70%, hsl(180 100% 50%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(270 100% 55%) 0%, hsl(220 100% 55%) 25%, hsl(180 100% 50%) 50%, hsl(140 100% 35%) 75%, hsl(50 100% 55%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 99%) 0%, hsl(240 5% 96%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(280 100% 60%) 0%, hsl(325 100% 65%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(15 100% 65%) 0%, hsl(25 100% 55%) 100%);
+    --gradient-rainbow: linear-gradient(90deg, hsl(0 100% 55%), hsl(25 100% 55%), hsl(50 100% 55%), hsl(80 100% 50%), hsl(120 100% 50%), hsl(170 100% 40%), hsl(200 100% 60%), hsl(270 100% 55%), hsl(325 100% 65%));
+    --gradient-sunset: linear-gradient(135deg, hsl(25 100% 55%) 0%, hsl(330 100% 60%) 50%, hsl(270 100% 55%) 100%);
+    --gradient-ocean: linear-gradient(135deg, hsl(220 100% 55%) 0%, hsl(200 100% 60%) 50%, hsl(170 100% 40%) 100%);
+    --gradient-cosmic: linear-gradient(135deg, hsl(270 100% 55%) 0%, hsl(280 100% 60%) 50%, hsl(325 100% 65%) 100%);
+    --gradient-fire: linear-gradient(135deg, hsl(0 100% 55%) 0%, hsl(25 100% 55%) 50%, hsl(50 100% 55%) 100%);
+    --gradient-nature: linear-gradient(135deg, hsl(140 100% 35%) 0%, hsl(80 100% 50%) 50%, hsl(50 100% 55%) 100%);
     
-    /* Vibrant shadows */
-    --shadow-luxury: 0 25px 50px -12px hsl(var(--hot-pink) / 0.25);
-    --shadow-card: 0 10px 25px -5px hsl(var(--electric-blue) / 0.1);
-    --shadow-glow: 0 0 30px hsl(var(--neon-green) / 0.3);
-    --shadow-cosmic: 0 12px 40px hsl(var(--deep-purple) / 0.4);
-    --shadow-rainbow: 0 8px 32px hsl(var(--symbol-orange) / 0.3);
+    /* Unique vibrant shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(325 100% 65% / 0.4);
+    --shadow-card: 0 10px 25px -5px hsl(280 100% 60% / 0.15);
+    --shadow-glow: 0 0 30px hsl(180 100% 50% / 0.4);
+    --shadow-cosmic: 0 12px 40px hsl(270 100% 55% / 0.3);
+    --shadow-rainbow: 0 8px 32px hsl(25 100% 55% / 0.3);
+    --shadow-neon: 0 0 20px hsl(120 100% 50% / 0.6);
 
     --radius: 0.75rem;
 

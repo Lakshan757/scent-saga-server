@@ -53,15 +53,28 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Panda-themed colors
-				gold: 'hsl(var(--gold))',
-				'rose-gold': 'hsl(var(--rose-gold))',
-				'deep-blue': 'hsl(var(--deep-blue))',
-				midnight: 'hsl(var(--midnight))',
-				'panda-white': 'hsl(var(--panda-white))',
-				'panda-black': 'hsl(var(--panda-black))',
-				'bamboo-green': 'hsl(var(--bamboo-green))',
-				'bamboo-light': 'hsl(var(--bamboo-light))',
+				// Unique vibrant colors
+				'fire-red': 'hsl(var(--fire-red))',
+				'ocean-blue': 'hsl(var(--ocean-blue))',
+				'forest-green': 'hsl(var(--forest-green))',
+				'royal-purple': 'hsl(var(--royal-purple))',
+				'sunset-orange': 'hsl(var(--sunset-orange))',
+				'hot-pink': 'hsl(var(--hot-pink))',
+				'emerald-teal': 'hsl(var(--emerald-teal))',
+				'golden-yellow': 'hsl(var(--golden-yellow))',
+				'electric-lime': 'hsl(var(--electric-lime))',
+				'deep-magenta': 'hsl(var(--deep-magenta))',
+				'sky-blue': 'hsl(var(--sky-blue))',
+				'crimson': 'hsl(var(--crimson))',
+				
+				// Neon colors
+				'neon-green': 'hsl(var(--neon-green))',
+				'neon-pink': 'hsl(var(--neon-pink))',
+				'neon-blue': 'hsl(var(--neon-blue))',
+				'neon-orange': 'hsl(var(--neon-orange))',
+				'electric-purple': 'hsl(var(--electric-purple))',
+				'cyber-cyan': 'hsl(var(--cyber-cyan))',
+				
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -77,12 +90,22 @@ export default {
 				'gradient-luxury': 'var(--gradient-luxury)',
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-card': 'var(--gradient-card)',
-				'gradient-panda': 'var(--gradient-panda)'
+				'gradient-primary': 'var(--gradient-primary)',
+				'gradient-secondary': 'var(--gradient-secondary)',
+				'gradient-rainbow': 'var(--gradient-rainbow)',
+				'gradient-sunset': 'var(--gradient-sunset)',
+				'gradient-ocean': 'var(--gradient-ocean)',
+				'gradient-cosmic': 'var(--gradient-cosmic)',
+				'gradient-fire': 'var(--gradient-fire)',
+				'gradient-nature': 'var(--gradient-nature)'
 			},
 			boxShadow: {
 				'luxury': 'var(--shadow-luxury)',
 				'card': 'var(--shadow-card)',
-				'glow': 'var(--shadow-glow)'
+				'glow': 'var(--shadow-glow)',
+				'cosmic': 'var(--shadow-cosmic)',
+				'rainbow': 'var(--shadow-rainbow)',
+				'neon': 'var(--shadow-neon)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
