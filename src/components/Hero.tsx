@@ -36,15 +36,14 @@ const Hero = () => {
           {/* Text Content */}
           <div className="text-center lg:text-left">
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              Discover Your
-              <span className="block bg-gradient-to-r from-gold to-rose-gold bg-clip-text text-transparent">
-                Signature Scent
+              Cultivate Your
+              <span className="block bg-gradient-to-r from-bamboo-green to-bamboo-light bg-clip-text text-transparent">
+                Essence
               </span>
             </h1>
             <p className="text-xl text-white/80 mb-8 max-w-2xl">
-              Immerse yourself in our curated collection of luxury fragrances. 
-              Each perfume tells a unique story, crafted with the finest ingredients 
-              from around the world.
+              Where moments become masterpieces. Discover fragrances that embody 
+              your unique journey, crafted with mindful precision and natural harmony.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <DropdownMenu>

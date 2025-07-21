@@ -8,54 +8,58 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Clean elegant color palette */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 15%;
+    /* Panda-themed color palette */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
 
-    --card: 0 0% 99%;
-    --card-foreground: 240 10% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 15%;
+    --popover-foreground: 0 0% 8%;
 
-    /* Sophisticated primary */
-    --primary: 240 60% 25%;
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 240 60% 35%;
+    /* Panda black primary */
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 0 0% 20%;
 
-    /* Warm secondary */
-    --secondary: 20 15% 85%;
-    --secondary-foreground: 240 10% 15%;
+    /* Soft bamboo secondary */
+    --secondary: 120 15% 85%;
+    --secondary-foreground: 0 0% 8%;
 
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 45%;
 
-    /* Subtle accent */
-    --accent: 210 40% 85%;
-    --accent-foreground: 240 10% 15%;
+    /* Bamboo green accent */
+    --accent: 120 25% 75%;
+    --accent-foreground: 0 0% 8%;
 
-    --destructive: 0 70% 50%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 95%;
-    --ring: 240 60% 25%;
+    --border: 0 0% 90%;
+    --input: 0 0% 94%;
+    --ring: 0 0% 8%;
 
-    /* Gold luxury touches */
-    --gold: 45 85% 60%;
-    --rose-gold: 15 45% 65%;
+    /* Panda theme colors */
+    --panda-black: 0 0% 8%;
+    --panda-white: 0 0% 98%;
+    --bamboo-green: 120 40% 45%;
+    --bamboo-light: 120 25% 75%;
+    --zen-gray: 0 0% 85%;
     
-    /* Clean gradients */
-    --gradient-luxury: linear-gradient(135deg, hsl(240 60% 25%) 0%, hsl(45 85% 60%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(240 10% 15%) 0%, hsl(240 60% 25%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 99%) 0%, hsl(240 5% 96%) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(240 60% 25%) 0%, hsl(240 60% 35%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(20 15% 85%) 0%, hsl(210 40% 85%) 100%);
+    /* Panda-themed gradients */
+    --gradient-luxury: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(120 40% 45%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 15%) 0%, hsl(0 0% 8%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(0 0% 95%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(0 0% 8%) 0%, hsl(0 0% 20%) 100%);
+    --gradient-bamboo: linear-gradient(135deg, hsl(120 40% 45%) 0%, hsl(120 25% 75%) 100%);
+    --gradient-zen: linear-gradient(135deg, hsl(0 0% 98%) 0%, hsl(120 15% 85%) 100%);
     
-    /* Elegant shadows */
-    --shadow-luxury: 0 25px 50px -12px hsl(240 60% 25% / 0.15);
-    --shadow-card: 0 10px 25px -5px hsl(240 60% 25% / 0.08);
-    --shadow-glow: 0 0 30px hsl(45 85% 60% / 0.2);
+    /* Panda-themed shadows */
+    --shadow-luxury: 0 25px 50px -12px hsl(0 0% 8% / 0.15);
+    --shadow-card: 0 10px 25px -5px hsl(0 0% 8% / 0.08);
+    --shadow-glow: 0 0 30px hsl(120 40% 45% / 0.3);
 
     --radius: 0.75rem;
 

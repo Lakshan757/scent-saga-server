@@ -53,9 +53,12 @@ export default {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
 				},
-				// Elegant colors
-				'gold': 'hsl(var(--gold))',
-				'rose-gold': 'hsl(var(--rose-gold))',
+				// Panda theme colors
+				'panda-black': 'hsl(var(--panda-black))',
+				'panda-white': 'hsl(var(--panda-white))',
+				'bamboo-green': 'hsl(var(--bamboo-green))',
+				'bamboo-light': 'hsl(var(--bamboo-light))',
+				'zen-gray': 'hsl(var(--zen-gray))',
 				
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
@@ -73,7 +76,8 @@ export default {
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-card': 'var(--gradient-card)',
 				'gradient-primary': 'var(--gradient-primary)',
-				'gradient-secondary': 'var(--gradient-secondary)'
+				'gradient-bamboo': 'var(--gradient-bamboo)',
+				'gradient-zen': 'var(--gradient-zen)'
 			},
 			boxShadow: {
 				'luxury': 'var(--shadow-luxury)',

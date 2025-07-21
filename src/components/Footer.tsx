@@ -15,8 +15,8 @@ const Footer = () => {
               </span>
             </div>
             <p className="text-white/70 mb-6">
-              Crafting exceptional fragrances that tell your unique story. 
-              Discover the art of luxury perfumery.
+              Elevate your everyday. Unveil your signature through mindfully 
+              crafted fragrances that honor nature's wisdom.
             </p>
             <div className="flex space-x-4">
               <Button variant="ghost" size="icon" className="text-white hover:text-gold">
