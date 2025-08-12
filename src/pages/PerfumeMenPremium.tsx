@@ -8,23 +8,26 @@ import perfumeChocoDelight from "@/assets/perfume-choco-delight.jpg";
 const PerfumeMenPremium = () => {
   const premiumMenProducts = [
     {
-      name: "Royal Oud Majesty",
-      price: "₹18,500",
-      image: perfumeMidnight,
-      description: "An opulent blend of rare oud, saffron, and black rose - the pinnacle of masculine luxury.",
-      featured: true
-    },
-    {
       name: "Ash of Rose",
       price: "₹16,800",
       image: perfumeAshRose,
-      description: "A sophisticated blend of smoky ash and delicate rose petals with warm amber undertones.",
+      description: "Red color theme with rose design bottle - a sophisticated blend of smoky ash and delicate rose petals.",
+      featured: true,
+      theme: "red"
     },
     {
-      name: "Choco Delight",
+      name: "Whishly Barrel",
+      price: "₹18,500",
+      image: perfumeMidnight,
+      description: "Alcohol color theme with unique bottle design - an opulent masculine fragrance for the distinguished gentleman.",
+      theme: "amber"
+    },
+    {
+      name: "Polar Mist",
       price: "₹17,200",
       image: perfumeChocoDelight,
-      description: "Rich dark chocolate notes with hints of vanilla and warm spices for the modern gentleman.",
+      description: "Sky blue theme with sea-themed bottle & background - refreshing oceanic notes with crisp marine essence.",
+      theme: "blue"
     }
   ];
 

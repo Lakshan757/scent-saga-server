@@ -8,23 +8,26 @@ import perfumeMidnight from "@/assets/perfume-midnight.jpg";
 const PerfumeWomenPremium = () => {
   const premiumWomenProducts = [
     {
-      name: "Empress Rose Royale",
+      name: "Vennila Mist",
       price: "₹19,200",
       image: perfumeRose,
-      description: "Luxurious Bulgarian rose with rare white truffle and diamond dust essence.",
-      featured: true
+      description: "Moon & vanilla color theme with light brown design bottle - celestial vanilla essence with lunar mystique.",
+      featured: true,
+      theme: "vanilla"
     },
     {
-      name: "Golden Goddess",
+      name: "Pearl Drift",
       price: "₹17,800",
       image: perfumeAmber,
-      description: "Opulent amber and gold leaf with precious jasmine and vanilla orchid.",
+      description: "Milk & pearl design bottle - luxurious creamy notes with lustrous pearl essence for timeless elegance.",
+      theme: "pearl"
     },
     {
-      name: "Midnight Enchantress",
+      name: "Cherry Luxe",
       price: "₹18,600",
       image: perfumeMidnight,
-      description: "Mysterious night-blooming cereus with black pearl and silk musk.",
+      description: "Fruit theme with multicolor fruit design bottle - vibrant cherry and mixed fruit symphony.",
+      theme: "fruit"
     }
   ];
 

@@ -8,28 +8,18 @@ import perfumeRose from "@/assets/perfume-rose.jpg";
 const PerfumeMenClassic = () => {
   const classicMenProducts = [
     {
-      name: "Gentleman's Choice",
+      name: "Choco Delight",
       price: "₹8,500",
       image: perfumeMidnight,
-      description: "A timeless blend of citrus, lavender, and cedar - perfect for everyday elegance.",
+      description: "Brown color with broken chocolate design bottle - rich cocoa and vanilla notes for sophisticated taste.",
+      theme: "brown"
     },
     {
-      name: "Classic Woods",
+      name: "Dark Aura",
       price: "₹9,200",
       image: perfumeAmber,
-      description: "Traditional woody fragrance with oakmoss, pine, and subtle vanilla undertones.",
-    },
-    {
-      name: "Heritage Spice",
-      price: "₹7,800",
-      image: perfumeRose,
-      description: "Classic spicy cologne with cardamom, black pepper, and warm amber base.",
-    },
-    {
-      name: "Urban Classic",
-      price: "₹8,800",
-      image: perfumeMidnight,
-      description: "Modern interpretation of classic masculinity with fresh bergamot and musk.",
+      description: "Light black color with charcoal-themed bottle & background - mysterious and powerful masculine essence.",
+      theme: "charcoal"
     }
   ];
 

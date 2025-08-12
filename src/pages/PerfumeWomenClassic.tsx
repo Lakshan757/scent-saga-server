@@ -8,28 +8,18 @@ import perfumeMidnight from "@/assets/perfume-midnight.jpg";
 const PerfumeWomenClassic = () => {
   const classicWomenProducts = [
     {
-      name: "Garden Rose",
+      name: "Resert Rose",
       price: "₹6,800",
       image: perfumeRose,
-      description: "Fresh garden roses with morning dew and soft white musk.",
+      description: "Lavender, purple & violet rose petals design bottle - enchanting floral bouquet with desert mystique.",
+      theme: "lavender"
     },
     {
-      name: "Floral Dreams",
+      name: "Hazel Bloom",
       price: "₹7,200",
       image: perfumeAmber,
-      description: "Delicate blend of lily, jasmine, and peony with vanilla base.",
-    },
-    {
-      name: "Citrus Blossom",
-      price: "₹6,500",
-      image: perfumeMidnight,
-      description: "Bright citrus fruits with orange blossom and light amber.",
-    },
-    {
-      name: "Sweet Memories",
-      price: "₹7,500",
-      image: perfumeRose,
-      description: "Nostalgic blend of violet, iris, and powdery musk.",
+      description: "Cookies & chocolate theme with mixed brown colors - elegant bottle design to impress with sweet sophistication.",
+      theme: "hazel"
     }
   ];
 
