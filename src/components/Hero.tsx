@@ -8,104 +8,42 @@ const Hero = () => {
   const navigate = useNavigate();
 
   return (
-    <section id="home" className="min-h-screen flex items-center bg-gradient-hero relative overflow-hidden">
-      {/* Panda-themed Background Pattern */}
-      <div className="absolute inset-0 opacity-20">
-        {/* Panda faces */}
-        <div className="absolute top-20 left-20 w-24 h-24 bg-panda-white rounded-full animate-float">
-          <div className="absolute top-2 left-3 w-4 h-6 bg-panda-black rounded-full"></div>
-          <div className="absolute top-2 right-3 w-4 h-6 bg-panda-black rounded-full"></div>
-          <div className="absolute top-8 left-1/2 transform -translate-x-1/2 w-6 h-6 bg-panda-black rounded-full"></div>
-        </div>
-        <div className="absolute bottom-32 right-32 w-20 h-20 bg-panda-white rounded-full animate-float" style={{animationDelay: '1s'}}>
-          <div className="absolute top-1 left-2 w-3 h-5 bg-panda-black rounded-full"></div>
-          <div className="absolute top-1 right-2 w-3 h-5 bg-panda-black rounded-full"></div>
-          <div className="absolute top-6 left-1/2 transform -translate-x-1/2 w-4 h-4 bg-panda-black rounded-full"></div>
-        </div>
-        {/* Bamboo stalks */}
-        <div className="absolute top-1/3 left-1/4 w-2 h-32 bg-bamboo-green rounded-full animate-float opacity-60" style={{animationDelay: '2s'}}></div>
-        <div className="absolute bottom-1/4 right-1/4 w-2 h-24 bg-bamboo-green rounded-full animate-float opacity-60" style={{animationDelay: '3s'}}></div>
-        <div className="absolute top-1/2 right-1/3 w-1 h-20 bg-bamboo-green rounded-full animate-float opacity-40" style={{animationDelay: '4s'}}></div>
-        {/* Bamboo leaves */}
-        <div className="absolute top-1/4 right-1/4 w-8 h-3 bg-bamboo-green rounded-full transform rotate-45 animate-float opacity-50" style={{animationDelay: '1.5s'}}></div>
-        <div className="absolute bottom-1/3 left-1/3 w-6 h-2 bg-bamboo-green rounded-full transform -rotate-12 animate-float opacity-50" style={{animationDelay: '2.5s'}}></div>
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${heroImage})` }}
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-charcoal/70 to-charcoal/50" />
       </div>
 
-      <div className="container mx-auto px-6 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Text Content */}
-          <div className="text-center lg:text-left">
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
-              Cultivate Your
-              <span className="block bg-gradient-to-r from-bamboo-green to-bamboo-light bg-clip-text text-transparent">
-                Essence
-              </span>
-            </h1>
-            <p className="text-xl text-white/80 mb-8 max-w-2xl">
-              Where moments become masterpieces. Discover fragrances that embody 
-              your unique journey, crafted with mindful precision and natural harmony.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="luxury" size="xl" className="group">
-                    Explore Collection
-                    <ChevronDown className="ml-2 h-4 w-4 transform group-hover:translate-y-1 transition-transform" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-56 bg-card border-border shadow-luxury">
-                  <DropdownMenuItem 
-                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
-                    onClick={() => navigate('/collection')}
-                  >
-                    <span className="font-medium">Perfume Collection</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem 
-                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
-                    onClick={() => navigate('/luxury-gifts')}
-                  >
-                    <span className="font-medium">Luxury Gifts</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem 
-                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
-                    onClick={() => navigate('/mens-outfit')}
-                  >
-                    <span className="font-medium">Men's Outfits</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem 
-                    className="text-card-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer"
-                    onClick={() => navigate('/womens-outfit')}
-                  >
-                    <span className="font-medium">Women's Outfits</span>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-              <Button variant="premium" size="xl">
-                Learn More
-              </Button>
-            </div>
-          </div>
-
-          {/* Hero Image */}
-          <div className="relative">
-            <div className="relative z-10">
-              <img 
-                src={heroImage} 
-                alt="Luxury Perfume" 
-                className="w-full max-w-md mx-auto rounded-2xl shadow-luxury animate-float"
-              />
-            </div>
-            {/* Glow Effects */}
-            <div className="absolute -inset-4 bg-gradient-luxury opacity-20 blur-2xl rounded-full animate-glow"></div>
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold/10 rounded-full blur-3xl animate-pulse"></div>
-          </div>
+      {/* Content */}
+      <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          Cultivate Your
+          <span className="block bg-gradient-to-r from-sage to-bamboo bg-clip-text text-transparent">
+            Essence
+          </span>
+        </h1>
+        
+        <p className="text-xl md:text-2xl mb-8 text-pearl/90 max-w-2xl mx-auto">
+          Where moments become masterpieces. Discover fragrances that tell your unique story.
+        </p>
+        
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button size="xl" className="bg-sage hover:bg-sage/90 text-charcoal font-semibold">
+            Explore Collection
+          </Button>
+          <Button size="xl" variant="outline" className="border-pearl text-pearl hover:bg-pearl hover:text-charcoal">
+            Our Story
+          </Button>
         </div>
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/60 animate-bounce">
-        <div className="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-white/40 rounded-full mt-2 animate-pulse"></div>
+      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="w-6 h-10 border-2 border-pearl/50 rounded-full flex justify-center">
+          <div className="w-1 h-3 bg-pearl/50 rounded-full mt-2 animate-pulse"></div>
         </div>
       </div>
     </section>

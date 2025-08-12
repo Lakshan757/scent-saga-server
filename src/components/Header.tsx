@@ -24,8 +24,14 @@ const Header = () => {
             <Link to="/" className="text-foreground hover:text-primary transition-colors font-medium">
               Home
             </Link>
-            <Link to="/collection" className="text-foreground hover:text-primary transition-colors font-medium">
-              Collection
+            <Link to="/explore" className="text-foreground hover:text-primary transition-colors font-medium">
+              Explore
+            </Link>
+            <Link to="/fragrance" className="text-foreground hover:text-primary transition-colors font-medium">
+              Fragrance
+            </Link>
+            <Link to="/cart" className="text-foreground hover:text-primary transition-colors font-medium">
+              Cart
             </Link>
             <Link to="/about" className="text-foreground hover:text-primary transition-colors font-medium">
               About

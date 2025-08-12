@@ -35,11 +35,12 @@ const Footer = () => {
           <div>
             <h3 className="text-lg font-semibold mb-6 text-gold">Quick Links</h3>
             <ul className="space-y-3">
-              <li><a href="#home" className="text-white/70 hover:text-white transition-colors">Home</a></li>
-              <li><a href="#collection" className="text-white/70 hover:text-white transition-colors">Collection</a></li>
-              <li><a href="#about" className="text-white/70 hover:text-white transition-colors">About Us</a></li>
-              <li><a href="#contact" className="text-white/70 hover:text-white transition-colors">Contact</a></li>
-              <li><a href="#" className="text-white/70 hover:text-white transition-colors">Gift Cards</a></li>
+              <li><a href="/" className="text-white/70 hover:text-white transition-colors">Home</a></li>
+              <li><a href="/explore" className="text-white/70 hover:text-white transition-colors">Explore</a></li>
+              <li><a href="/fragrance" className="text-white/70 hover:text-white transition-colors">Fragrance</a></li>
+              <li><a href="/cart" className="text-white/70 hover:text-white transition-colors">Cart</a></li>
+              <li><a href="/about" className="text-white/70 hover:text-white transition-colors">About</a></li>
+              <li><a href="/contact" className="text-white/70 hover:text-white transition-colors">Contact</a></li>
             </ul>
           </div>
 
