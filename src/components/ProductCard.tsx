@@ -13,59 +13,66 @@ interface ProductCardProps {
 
 const ProductCard = ({ name, price, originalPrice, image, description, featured = false }: ProductCardProps) => {
   return (
-    <Card className={`group hover:shadow-luxury transition-all duration-500 transform hover:-translate-y-2 bg-gradient-card overflow-hidden ${featured ? 'ring-2 ring-gold/50' : ''}`}>
-      <CardContent className="p-0">
+    <Card className={`group hover:shadow-luxury transition-all duration-700 transform hover:-translate-y-4 hover:rotate-1 bg-gradient-card overflow-hidden animate-float-fast hover-glow glass-effect backdrop-blur-sm ${featured ? 'ring-2 ring-bamboo-green/50 animate-glow' : ''}`}>
+      <CardContent className="p-0 relative">
         {/* Image Container */}
         <div className="relative overflow-hidden">
           <img 
             src={image} 
             alt={name}
-            className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+            className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-2"
           />
           {featured && (
-            <div className="absolute top-4 right-4 bg-gold text-primary px-3 py-1 rounded-full text-sm font-semibold">
+            <div className="absolute top-4 right-4 bg-bamboo-green text-primary-foreground px-3 py-1 rounded-full text-sm font-semibold animate-bounce-in animate-pulse-scale">
               Featured
             </div>
           )}
           
           {/* Overlay Actions */}
-          <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-3">
-            <Button variant="premium" size="icon" className="rounded-full">
+          <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center gap-3">
+            <Button size="icon" className="rounded-full bg-bamboo-green hover:bg-bamboo-green/90 text-primary-foreground animate-bounce-in animate-delay-100 hover-float">
               <Heart className="h-4 w-4" />
             </Button>
-            <Button variant="luxury" size="icon" className="rounded-full">
+            <Button size="icon" className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground animate-bounce-in animate-delay-200 hover-float">
               <ShoppingCart className="h-4 w-4" />
             </Button>
           </div>
         </div>
 
         {/* Content */}
-        <div className="p-6">
-          <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+        <div className="p-6 animate-slide-up">
+          <h3 className="text-xl font-bold text-foreground mb-2 group-hover:text-bamboo-green transition-all duration-300 animate-float-fast">
             {name}
           </h3>
-          <p className="text-muted-foreground mb-4 line-clamp-2">
+          <p className="text-muted-foreground mb-4 line-clamp-2 animate-slide-up animate-delay-100">
             {description}
           </p>
           
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between animate-slide-up animate-delay-200">
             <div>
-              <span className="text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent">
+              <span className="text-2xl font-bold bg-gradient-to-r from-bamboo-green to-primary bg-clip-text text-transparent animate-gradient-shift">
                 {price}
               </span>
               {originalPrice && (
-                <p className="text-sm text-muted-foreground line-through">{originalPrice}</p>
+                <p className="text-sm text-muted-foreground line-through animate-slide-up animate-delay-300">{originalPrice}</p>
               )}
             </div>
-            <Button variant="outline" className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <Button variant="outline" className="opacity-0 group-hover:opacity-100 transition-all duration-500 hover-float hover:bg-bamboo-green hover:text-primary-foreground animate-bounce-in">
               Add to Cart
             </Button>
           </div>
         </div>
 
-        {/* Shimmer Effect */}
-        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -skew-x-12 animate-shimmer"></div>
+        {/* Enhanced Shimmer Effect */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-bamboo-green/20 to-transparent transform -skew-x-12 animate-shimmer"></div>
+        </div>
+        
+        {/* Floating Particles Effect */}
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none">
+          <div className="absolute top-4 left-4 w-2 h-2 bg-bamboo-light rounded-full animate-float animate-delay-100"></div>
+          <div className="absolute top-8 right-8 w-1 h-1 bg-bamboo-green rounded-full animate-float-slow animate-delay-200"></div>
+          <div className="absolute bottom-8 left-8 w-1.5 h-1.5 bg-bamboo-light rounded-full animate-float-fast animate-delay-300"></div>
         </div>
       </CardContent>
     </Card>

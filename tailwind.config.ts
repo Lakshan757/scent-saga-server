@@ -107,24 +107,80 @@ export default {
 					}
 				},
 				'float': {
+					'0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+					'25%': { transform: 'translateY(-8px) rotate(1deg)' },
+					'50%': { transform: 'translateY(-12px) rotate(0deg)' },
+					'75%': { transform: 'translateY(-8px) rotate(-1deg)' }
+				},
+				'float-slow': {
 					'0%, 100%': { transform: 'translateY(0px)' },
-					'50%': { transform: 'translateY(-10px)' }
+					'50%': { transform: 'translateY(-15px)' }
+				},
+				'float-fast': {
+					'0%, 100%': { transform: 'translateY(0px)' },
+					'50%': { transform: 'translateY(-6px)' }
 				},
 				'glow': {
-					'0%, 100%': { opacity: '1' },
-					'50%': { opacity: '0.5' }
+					'0%, 100%': { 
+						boxShadow: '0 0 20px hsl(var(--bamboo-green) / 0.3)',
+						opacity: '1'
+					},
+					'50%': { 
+						boxShadow: '0 0 40px hsl(var(--bamboo-green) / 0.7)',
+						opacity: '0.8'
+					}
 				},
 				'shimmer': {
 					'0%': { transform: 'translateX(-100%)' },
 					'100%': { transform: 'translateX(100%)' }
+				},
+				'bounce-in': {
+					'0%': { 
+						transform: 'scale(0.3) rotate(-10deg)',
+						opacity: '0'
+					},
+					'50%': { 
+						transform: 'scale(1.05) rotate(5deg)'
+					},
+					'70%': { 
+						transform: 'scale(0.9) rotate(-2deg)'
+					},
+					'100%': { 
+						transform: 'scale(1) rotate(0deg)',
+						opacity: '1'
+					}
+				},
+				'slide-up': {
+					'0%': { 
+						transform: 'translateY(30px)',
+						opacity: '0'
+					},
+					'100%': { 
+						transform: 'translateY(0)',
+						opacity: '1'
+					}
+				},
+				'pulse-scale': {
+					'0%, 100%': { transform: 'scale(1)' },
+					'50%': { transform: 'scale(1.05)' }
+				},
+				'gradient-shift': {
+					'0%, 100%': { backgroundPosition: '0% 50%' },
+					'50%': { backgroundPosition: '100% 50%' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
-				'float': 'float 3s ease-in-out infinite',
-				'glow': 'glow 2s ease-in-out infinite',
-				'shimmer': 'shimmer 2s infinite'
+				'float': 'float 4s ease-in-out infinite',
+				'float-slow': 'float-slow 6s ease-in-out infinite',
+				'float-fast': 'float-fast 2s ease-in-out infinite',
+				'glow': 'glow 3s ease-in-out infinite',
+				'shimmer': 'shimmer 2s infinite',
+				'bounce-in': 'bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+				'slide-up': 'slide-up 0.5s ease-out',
+				'pulse-scale': 'pulse-scale 2s ease-in-out infinite',
+				'gradient-shift': 'gradient-shift 3s ease infinite'
 			}
 		}
 	},

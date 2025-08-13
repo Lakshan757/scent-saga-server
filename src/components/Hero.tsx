@@ -37,29 +37,31 @@ const Hero = () => {
         </div>
 
         <div className="relative z-10 text-center text-white px-6 max-w-4xl mx-auto">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight font-serif">
-            Cultivate Your
-            <span className="block bg-gradient-to-r from-sage to-bamboo bg-clip-text text-transparent">
-              Essence
-            </span>
-          </h1>
+          <div className="animate-bounce-in">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight font-serif animate-float-slow">
+              Cultivate Your
+              <span className="block bg-gradient-to-r from-bamboo-green to-bamboo-light bg-clip-text text-transparent animate-gradient-shift">
+                Essence
+              </span>
+            </h1>
+          </div>
           
-          <p className="text-xl md:text-2xl mb-8 text-pearl/90 max-w-2xl mx-auto font-light">
+          <p className="text-xl md:text-2xl mb-8 text-muted-foreground max-w-2xl mx-auto font-light animate-slide-up animate-delay-200">
             Where moments become masterpieces. Discover fragrances that tell your unique story.
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up animate-delay-300">
             <Button 
               onClick={() => navigate('/explore')}
               size="xl" 
-              className="bg-sage hover:bg-sage/90 text-charcoal font-semibold"
+              className="bg-bamboo-green hover:bg-bamboo-green/90 text-primary-foreground font-semibold hover-float hover-glow transition-all duration-300"
             >
               Explore Collection
             </Button>
             <Button 
               size="xl" 
               variant="outline" 
-              className="border-pearl text-pearl hover:bg-pearl hover:text-charcoal"
+              className="border-muted text-muted-foreground hover:bg-bamboo-light hover:text-primary glass-effect backdrop-blur-sm hover-float transition-all duration-300"
             >
               Our Story
             </Button>
@@ -77,15 +79,17 @@ const Hero = () => {
         </div>
         
         <div className="relative z-10 flex items-center justify-center h-full text-white text-center px-6">
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-serif text-pearl">
+          <div className="animate-float">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 font-serif text-primary-foreground animate-glow">
               Discover Our Signature Collection
             </h2>
-            <p className="text-lg md:text-xl text-pearl/90 mb-6">
+            <p className="text-lg md:text-xl text-muted-foreground mb-6 animate-slide-up animate-delay-100">
               Click to explore our curated fragrance journey
             </p>
-            <div className="animate-pulse">
-              <span className="text-sage text-lg">→ Click to Begin Your Journey ←</span>
+            <div className="animate-pulse-scale">
+              <span className="text-bamboo-light text-lg bg-gradient-to-r from-bamboo-green to-bamboo-light bg-clip-text text-transparent animate-gradient-shift">
+                → Click to Begin Your Journey ←
+              </span>
             </div>
           </div>
         </div>
