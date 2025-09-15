@@ -1,35 +1,10 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
-import perfumeMidnight from "@/assets/perfume-midnight.jpg";
-import perfumeAshRose from "@/assets/perfume-ash-rose.jpg";
-import perfumeChocoDelight from "@/assets/perfume-choco-delight.jpg";
+import { getProductsByCategory } from "@/data/products";
 
 const PerfumeMenPremium = () => {
-  const premiumMenProducts = [
-    {
-      name: "Ash of Rose",
-      price: "₹16,800",
-      image: perfumeAshRose,
-      description: "Red color theme with rose design bottle - a sophisticated blend of smoky ash and delicate rose petals.",
-      featured: true,
-      theme: "red"
-    },
-    {
-      name: "Whishly Barrel",
-      price: "₹18,500",
-      image: perfumeMidnight,
-      description: "Alcohol color theme with unique bottle design - an opulent masculine fragrance for the distinguished gentleman.",
-      theme: "amber"
-    },
-    {
-      name: "Polar Mist",
-      price: "₹17,200",
-      image: perfumeChocoDelight,
-      description: "Sky blue theme with sea-themed bottle & background - refreshing oceanic notes with crisp marine essence.",
-      theme: "blue"
-    }
-  ];
+  const premiumMenProducts = getProductsByCategory('men-premium');
 
   return (
     <div className="min-h-screen">
@@ -52,13 +27,15 @@ const PerfumeMenPremium = () => {
 
             {/* Product Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {premiumMenProducts.map((product, index) => (
+              {premiumMenProducts.map((product) => (
                 <ProductCard
-                  key={index}
+                  key={product.id}
+                  id={product.id}
                   name={product.name}
                   price={product.price}
                   image={product.image}
                   description={product.description}
+                  category={product.category}
                   featured={product.featured}
                 />
               ))}

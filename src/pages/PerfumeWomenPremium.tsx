@@ -1,35 +1,10 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
-import perfumeRose from "@/assets/perfume-rose.jpg";
-import perfumeAmber from "@/assets/perfume-amber.jpg";
-import perfumeMidnight from "@/assets/perfume-midnight.jpg";
+import { getProductsByCategory } from "@/data/products";
 
 const PerfumeWomenPremium = () => {
-  const premiumWomenProducts = [
-    {
-      name: "Vennila Mist",
-      price: "₹19,200",
-      image: perfumeRose,
-      description: "Moon & vanilla color theme with light brown design bottle - celestial vanilla essence with lunar mystique.",
-      featured: true,
-      theme: "vanilla"
-    },
-    {
-      name: "Pearl Drift",
-      price: "₹17,800",
-      image: perfumeAmber,
-      description: "Milk & pearl design bottle - luxurious creamy notes with lustrous pearl essence for timeless elegance.",
-      theme: "pearl"
-    },
-    {
-      name: "Cherry Luxe",
-      price: "₹18,600",
-      image: perfumeMidnight,
-      description: "Fruit theme with multicolor fruit design bottle - vibrant cherry and mixed fruit symphony.",
-      theme: "fruit"
-    }
-  ];
+  const premiumWomenProducts = getProductsByCategory('women-premium');
 
   return (
     <div className="min-h-screen">
@@ -52,13 +27,15 @@ const PerfumeWomenPremium = () => {
 
             {/* Product Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {premiumWomenProducts.map((product, index) => (
+              {premiumWomenProducts.map((product) => (
                 <ProductCard
-                  key={index}
+                  key={product.id}
+                  id={product.id}
                   name={product.name}
                   price={product.price}
                   image={product.image}
                   description={product.description}
+                  category={product.category}
                   featured={product.featured}
                 />
               ))}

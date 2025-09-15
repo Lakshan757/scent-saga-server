@@ -1,19 +1,52 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, ShoppingCart } from "lucide-react";
+import { motion } from "framer-motion";
+import { useCart } from "@/hooks/useCart";
+import { useAuth } from "@/contexts/AuthContext";
+import { AuthModal } from "@/components/AuthModal";
+import { useState } from "react";
 
 interface ProductCardProps {
+  id: string;
   name: string;
-  price: string;
-  originalPrice?: string;
+  price: number;
+  originalPrice?: number;
   image: string;
   description: string;
+  category: string;
   featured?: boolean;
 }
 
-const ProductCard = ({ name, price, originalPrice, image, description, featured = false }: ProductCardProps) => {
+const ProductCard = ({ id, name, price, originalPrice, image, description, category, featured = false }: ProductCardProps) => {
+  const { addToCart, loading } = useCart();
+  const { currentUser } = useAuth();
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+
+  const handleAddToCart = () => {
+    if (!currentUser) {
+      setAuthModalOpen(true);
+      return;
+    }
+
+    addToCart({
+      name,
+      price,
+      image,
+      category
+    });
+  };
+
   return (
-    <Card className={`group hover:shadow-luxury transition-all duration-700 transform hover:-translate-y-4 hover:rotate-1 bg-gradient-card overflow-hidden animate-float-fast hover-glow glass-effect backdrop-blur-sm ${featured ? 'ring-2 ring-bamboo-green/50 animate-glow' : ''}`}>
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        whileHover={{ y: -8, rotateY: 5 }}
+        className="group"
+      >
+        <Card className={`hover:shadow-luxury transition-all duration-700 transform bg-gradient-card overflow-hidden animate-float-fast hover-glow glass-effect backdrop-blur-sm ${featured ? 'ring-2 ring-bamboo-green/50 animate-glow' : ''}`}>
       <CardContent className="p-0 relative">
         {/* Image Container */}
         <div className="relative overflow-hidden">
@@ -51,14 +84,19 @@ const ProductCard = ({ name, price, originalPrice, image, description, featured 
           <div className="flex items-center justify-between animate-slide-up animate-delay-200">
             <div>
               <span className="text-2xl font-bold bg-gradient-to-r from-bamboo-green to-primary bg-clip-text text-transparent animate-gradient-shift">
-                {price}
+                ₹{price}
               </span>
               {originalPrice && (
-                <p className="text-sm text-muted-foreground line-through animate-slide-up animate-delay-300">{originalPrice}</p>
+                <p className="text-sm text-muted-foreground line-through animate-slide-up animate-delay-300">₹{originalPrice}</p>
               )}
             </div>
-            <Button variant="outline" className="opacity-0 group-hover:opacity-100 transition-all duration-500 hover-float hover:bg-bamboo-green hover:text-primary-foreground animate-bounce-in">
-              Add to Cart
+            <Button 
+              variant="outline" 
+              onClick={handleAddToCart}
+              disabled={loading}
+              className="opacity-0 group-hover:opacity-100 transition-all duration-500 hover-float hover:bg-bamboo-green hover:text-primary-foreground animate-bounce-in"
+            >
+              {loading ? 'Adding...' : 'Add to Cart'}
             </Button>
           </div>
         </div>
@@ -76,6 +114,9 @@ const ProductCard = ({ name, price, originalPrice, image, description, featured 
         </div>
       </CardContent>
     </Card>
+      </motion.div>
+      <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+    </>
   );
 };
 

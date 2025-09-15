@@ -1,27 +1,10 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
-import perfumeMidnight from "@/assets/perfume-midnight.jpg";
-import perfumeAmber from "@/assets/perfume-amber.jpg";
-import perfumeRose from "@/assets/perfume-rose.jpg";
+import { getProductsByCategory } from "@/data/products";
 
 const PerfumeMenClassic = () => {
-  const classicMenProducts = [
-    {
-      name: "Choco Delight",
-      price: "₹8,500",
-      image: perfumeMidnight,
-      description: "Brown color with broken chocolate design bottle - rich cocoa and vanilla notes for sophisticated taste.",
-      theme: "brown"
-    },
-    {
-      name: "Dark Aura",
-      price: "₹9,200",
-      image: perfumeAmber,
-      description: "Light black color with charcoal-themed bottle & background - mysterious and powerful masculine essence.",
-      theme: "charcoal"
-    }
-  ];
+  const classicMenProducts = getProductsByCategory('men-classic');
 
   return (
     <div className="min-h-screen">
@@ -44,13 +27,16 @@ const PerfumeMenClassic = () => {
 
             {/* Product Grid */}
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {classicMenProducts.map((product, index) => (
+              {classicMenProducts.map((product) => (
                 <ProductCard
-                  key={index}
+                  key={product.id}
+                  id={product.id}
                   name={product.name}
                   price={product.price}
                   image={product.image}
                   description={product.description}
+                  category={product.category}
+                  featured={product.featured}
                 />
               ))}
             </div>
