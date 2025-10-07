@@ -1,6 +1,6 @@
-import { ShoppingBag, Search, Menu, X } from "lucide-react";
+import { ShoppingBag, Search, Menu, User, LogOut, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import {
   Sheet,
@@ -9,10 +9,21 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Header = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { currentUser, logout } = useAuth();
   
   const isActive = (path: string) => location.pathname === path;
   
@@ -39,7 +50,7 @@ const Header = () => {
               />
               <div className="absolute inset-0 rounded-full bg-bamboo-green/20 opacity-0 group-hover:opacity-100 blur-md transition-opacity duration-300" />
             </div>
-            <span className="text-xl sm:text-2xl font-bold bg-gradient-luxury bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
+            <span className="text-xl sm:text-2xl font-bold font-poppins bg-gradient-luxury bg-clip-text text-transparent group-hover:scale-105 transition-transform duration-300">
               Bamboo Petals
             </span>
           </Link>
@@ -74,15 +85,53 @@ const Header = () => {
               <Search className="h-5 w-5" />
             </Button>
             
-            <Link to="/profile">
-              <Button 
-                variant="ghost" 
-                size="icon"
-                className="hover:scale-110 transition-transform duration-300"
-              >
-                <div className="w-5 h-5 bg-gradient-luxury rounded-full shadow-glow" />
-              </Button>
-            </Link>
+            {currentUser ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button 
+                    variant="ghost" 
+                    size="icon"
+                    className="hover:scale-110 transition-transform duration-300 relative"
+                  >
+                    <div className="w-8 h-8 bg-gradient-bamboo rounded-full shadow-glow flex items-center justify-center">
+                      <User className="h-4 w-4 text-white" />
+                    </div>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuLabel className="font-poppins">
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium">My Account</p>
+                      <p className="text-xs text-muted-foreground truncate">{currentUser.email}</p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => navigate('/profile')}>
+                    <User className="mr-2 h-4 w-4" />
+                    <span>Profile</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => navigate('/profile')}>
+                    <Settings className="mr-2 h-4 w-4" />
+                    <span>Settings</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={logout} className="text-destructive">
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Logout</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link to="/login">
+                <Button 
+                  variant="ghost" 
+                  size="icon"
+                  className="hover:scale-110 transition-transform duration-300"
+                >
+                  <User className="h-5 w-5" />
+                </Button>
+              </Link>
+            )}
             
             <Link to="/cart">
               <Button 
