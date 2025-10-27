@@ -95,7 +95,12 @@ const ProductCard = ({ id, name, price, originalPrice, image, description, categ
             <Button size="icon" className="rounded-full bg-bamboo-green hover:bg-bamboo-green/90 text-primary-foreground animate-bounce-in animate-delay-100 hover-float">
               <Heart className="h-4 w-4" />
             </Button>
-            <Button size="icon" className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground animate-bounce-in animate-delay-200 hover-float">
+            <Button 
+              size="icon" 
+              onClick={handleAddToCart}
+              disabled={loading}
+              className="rounded-full bg-primary hover:bg-primary/90 text-primary-foreground animate-bounce-in animate-delay-200 hover-float"
+            >
               <ShoppingCart className="h-4 w-4" />
             </Button>
           </div>
