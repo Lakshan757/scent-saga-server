@@ -1,47 +1,61 @@
-const MensOutfit = () => {
-  return (
-    <div className="min-h-screen bg-gradient-hero">
-      {/* Header Section */}
-      <div className="h-96 relative overflow-hidden flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-6xl font-bold text-white mb-4">
-            MEN'S COLLECTION
-          </h1>
-          <div className="w-24 h-1 bg-gradient-to-r from-gold to-rose-gold mx-auto"></div>
-        </div>
-      </div>
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import OutfitCard from "@/components/OutfitCard";
+import { getOutfitsByCategory } from "@/data/outfits";
+import { Leaf } from "lucide-react";
 
-      {/* Content Section */}
-      <div className="container mx-auto px-6 py-20">
-        <div className="text-center">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-            Men's Luxury
-            <span className="block bg-gradient-to-r from-gold to-rose-gold bg-clip-text text-transparent">
-              Collection
-            </span>
-          </h1>
+const MensOutfit = () => {
+  const mensOutfits = getOutfitsByCategory('men');
+
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <div className="pt-20">
+        {/* Hero Section */}
+        <section className="relative py-20 bg-gradient-to-br from-background via-muted/20 to-background overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_50%,rgba(120,119,198,0.05),transparent)]" />
           
-          <div className="max-w-4xl mx-auto bg-card/20 backdrop-blur-lg rounded-2xl p-12 border border-border">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-gold to-rose-gold bg-clip-text text-transparent">
-                🌠 The Future Has Arrived — Almost.
-              </h2>
-              <div className="space-y-4 text-lg text-card-foreground/80 max-w-3xl mx-auto">
-                <p>We're not just launching a product.</p>
-                <p>We're launching an experience — designed for every generation, inspired by emotion, and built for the future.</p>
-                <p className="text-xl font-semibold text-gold">Stay tuned. The evolution begins soon.</p>
+          <div className="container mx-auto px-6 relative z-10">
+            <div className="text-center mb-16">
+              <div className="flex items-center justify-center mb-4">
+                <Leaf className="h-8 w-8 text-primary mr-2" />
+                <span className="text-sm uppercase tracking-wider text-muted-foreground font-medium">
+                  Bamboo Petal Collection
+                </span>
               </div>
+              
+              <h1 className="text-5xl md:text-6xl font-bold text-foreground mb-6">
+                Men's
+                <span className="block bg-gradient-luxury bg-clip-text text-transparent mt-2">
+                  Luxury Collection
+                </span>
+              </h1>
+              
+              <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+                Sustainable elegance inspired by bamboo petals. Each piece crafted with eco-friendly bamboo fibers, 
+                combining timeless style with environmental consciousness.
+              </p>
             </div>
 
-            {/* Animated Loading */}
-            <div className="mx-auto w-32 h-32 relative">
-              <div className="absolute inset-0 border-4 border-gold/30 rounded-full animate-spin"></div>
-              <div className="absolute inset-2 border-4 border-rose-gold/30 rounded-full animate-spin animate-reverse"></div>
-              <div className="absolute inset-4 border-4 border-bamboo-green/30 rounded-full animate-pulse"></div>
+            {/* Product Grid */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+              {mensOutfits.map((outfit) => (
+                <OutfitCard
+                  key={outfit.id}
+                  id={outfit.id}
+                  name={outfit.name}
+                  price={outfit.price}
+                  image={outfit.image}
+                  description={outfit.description}
+                  category={outfit.category}
+                  featured={outfit.featured}
+                />
+              ))}
             </div>
           </div>
-        </div>
+        </section>
       </div>
+      <Footer />
     </div>
   );
 };
