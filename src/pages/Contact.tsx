@@ -76,9 +76,19 @@ const Contact = () => {
               <div>
                 <h2 className="text-2xl font-bold text-foreground mb-6">Visit Our Boutique</h2>
                 <p className="text-muted-foreground mb-8">
-                  Experience our fragrances in person at our flagship boutique in the heart of Paris. 
+                  Experience our fragrances in person at our boutique in Ganapathy, Coimbatore. 
                   Our fragrance experts are available for personalized consultations.
                 </p>
+              </div>
+
+              <div className="flex items-start space-x-4 mb-6">
+                <div className="w-12 h-12 bg-gradient-luxury rounded-full flex items-center justify-center flex-shrink-0">
+                  <MapPin className="h-5 w-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground mb-1">Address</h3>
+                  <p className="text-muted-foreground">Ganapathy, Coimbatore</p>
+                </div>
               </div>
 
               <div className="space-y-6">

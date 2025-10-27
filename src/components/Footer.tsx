@@ -62,7 +62,7 @@ const Footer = () => {
             <div className="space-y-4">
               <div className="flex items-center space-x-3">
                 <MapPin className="h-5 w-5 text-gold" />
-                <span className="text-black">123 Luxury Avenue, Paris, France</span>
+                <span className="text-black">Ganapathy, Coimbatore</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-5 w-5 text-gold" />
