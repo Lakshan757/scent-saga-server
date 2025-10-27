@@ -1,11 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Heart, ShoppingCart } from "lucide-react";
+import { Heart, ShoppingCart, Ruler, Package } from "lucide-react";
 import { motion } from "framer-motion";
 import { useCart } from "@/hooks/useCart";
 import { useAuth } from "@/contexts/AuthContext";
 import { AuthModal } from "@/components/AuthModal";
 import { useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 interface ProductCardProps {
   id: string;
@@ -22,6 +31,15 @@ const ProductCard = ({ id, name, price, originalPrice, image, description, categ
   const { addToCart, loading } = useCart();
   const { currentUser } = useAuth();
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [sizeDialogOpen, setSizeDialogOpen] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<string>("");
+  const navigate = useNavigate();
+
+  const sizeOptions = [
+    { size: "10ml", price: price, description: "Perfect for travel or trying new scents" },
+    { size: "50ml", price: Math.round(price * 2.2), description: "Most popular choice, ideal for daily use" },
+    { size: "100ml", price: Math.round(price * 3.67), description: "Best value for your signature scent" }
+  ];
 
   const handleAddToCart = () => {
     if (!currentUser) {
@@ -29,12 +47,23 @@ const ProductCard = ({ id, name, price, originalPrice, image, description, categ
       return;
     }
 
+    // Open size selection dialog
+    setSizeDialogOpen(true);
+  };
+
+  const handleSizeSelect = (size: string, sizePrice: number) => {
+    setSelectedSize(size);
+    
     addToCart({
-      name,
-      price,
+      name: `${name} - ${size}`,
+      price: sizePrice,
       image,
       category
     });
+
+    toast.success(`${name} (${size}) added to cart!`);
+    setSizeDialogOpen(false);
+    setSelectedSize("");
   };
 
   return (
@@ -115,7 +144,60 @@ const ProductCard = ({ id, name, price, originalPrice, image, description, categ
       </CardContent>
     </Card>
       </motion.div>
+      
       <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
+      
+      {/* Size Selection Dialog */}
+      <Dialog open={sizeDialogOpen} onOpenChange={setSizeDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-2xl flex items-center gap-2">
+              <Package className="h-6 w-6 text-primary" />
+              Select Size
+            </DialogTitle>
+            <DialogDescription>
+              Choose your preferred bottle size for {name}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="space-y-3 py-4">
+            {sizeOptions.map((option) => (
+              <div
+                key={option.size}
+                onClick={() => handleSizeSelect(option.size, option.price)}
+                className="flex items-center justify-between p-4 border rounded-lg cursor-pointer hover:border-primary hover:bg-muted/50 transition-all group"
+              >
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-lg font-semibold">{option.size}</span>
+                    <span className="text-2xl font-bold text-primary">₹{option.price}</span>
+                  </div>
+                  <p className="text-sm text-muted-foreground">{option.description}</p>
+                </div>
+                <ShoppingCart className="h-5 w-5 text-muted-foreground group-hover:text-primary transition-colors" />
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-2 pt-2">
+            <Button
+              variant="outline"
+              className="flex-1"
+              onClick={() => navigate('/size-guide')}
+            >
+              <Ruler className="h-4 w-4 mr-2" />
+              Size Guide
+            </Button>
+            <Button
+              variant="outline"
+              className="flex-1"
+              onClick={() => setSizeDialogOpen(false)}
+            >
+              Cancel
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </>
   );
 };
