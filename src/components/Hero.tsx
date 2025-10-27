@@ -68,6 +68,7 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-bamboo-light to-bamboo-green opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </Button>
             <Button 
+              onClick={() => navigate('/about')}
               size="xl" 
               variant="outline" 
               className="border-2 border-bamboo-light/40 text-panda-white hover:bg-bamboo-light/10 hover:border-bamboo-light hover:text-bamboo-light backdrop-blur-sm hover:scale-105 transition-all duration-300 shadow-card"
