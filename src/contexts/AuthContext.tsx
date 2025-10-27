@@ -9,7 +9,7 @@ import {
   onAuthStateChanged
 } from 'firebase/auth';
 import { doc, setDoc, getDoc } from 'firebase/firestore';
-import { auth, db } from '@/lib/firebase';
+import { auth, db, isFirebaseConfigured } from '@/lib/firebase';
 
 interface AuthContextType {
   currentUser: User | null;
@@ -29,6 +29,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   const createUserDocument = async (user: User) => {
+    if (!isFirebaseConfigured) return; // Skip in preview/dev without config
     const userRef = doc(db, 'users', user.uid);
     const userSnap = await getDoc(userRef);
     
@@ -43,15 +44,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const register = async (email: string, password: string) => {
+    if (!isFirebaseConfigured) throw new Error('Authentication is not configured');
     const { user } = await createUserWithEmailAndPassword(auth, email, password);
     await createUserDocument(user);
   };
 
   const login = async (email: string, password: string) => {
+    if (!isFirebaseConfigured) throw new Error('Authentication is not configured');
     await signInWithEmailAndPassword(auth, email, password);
   };
 
   const loginWithGoogle = async () => {
+    if (!isFirebaseConfigured) throw new Error('Authentication is not configured');
     const provider = new GoogleAuthProvider();
     const { user } = await signInWithPopup(auth, provider);
     await createUserDocument(user);
@@ -62,6 +66,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   useEffect(() => {
+    if (!isFirebaseConfigured) {
+      setCurrentUser(null);
+      setLoading(false);
+      return;
+    }
+
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setCurrentUser(user);
       setLoading(false);

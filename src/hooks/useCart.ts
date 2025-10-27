@@ -9,7 +9,7 @@ import {
   query,
   serverTimestamp
 } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { db, isFirebaseConfigured } from '@/lib/firebase';
 import { useAuth } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
 
@@ -28,7 +28,7 @@ export const useCart = () => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!currentUser) {
+    if (!currentUser || !isFirebaseConfigured) {
       setCartItems([]);
       return;
     }
