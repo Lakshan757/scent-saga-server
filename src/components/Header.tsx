@@ -1,4 +1,5 @@
 import { ShoppingBag, Search, Menu, User, LogOut, Settings } from "lucide-react";
+import bambooLogo from "@/assets/bamboo-logo.png";
 import { Button } from "@/components/ui/button";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -44,7 +45,7 @@ const Header = () => {
           <Link to="/" className="flex items-center space-x-2 group">
             <div className="relative">
               <img 
-                src="/lovable-uploads/9167f0f5-7e66-4a76-8b0b-5dc6fc532137.png" 
+                src={bambooLogo} 
                 alt="Bamboo Petal Logo" 
                 className="w-9 h-9 sm:w-10 sm:h-10 object-cover rounded-full border-2 border-bamboo-green/30 group-hover:border-bamboo-green/60 transition-all duration-300 group-hover:scale-110"
               />
