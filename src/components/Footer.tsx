@@ -1,5 +1,6 @@
 import { Instagram, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import bambooLogo from "@/assets/bamboo-logo.png";
 
 const Footer = () => {
   return (
@@ -9,7 +10,7 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <div className="flex items-center space-x-2 mb-6">
-              <div className="w-8 h-8 bg-gradient-luxury rounded-full"></div>
+              <img src={bambooLogo} alt="Bamboo Petals Logo" className="w-8 h-8 rounded-full object-cover" />
               <span className="text-2xl font-bold text-black">
                 Bamboo Petals
               </span>
